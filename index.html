@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Progres Plus – The Student Evolution</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ═══════════════ LOGIN ═══════════════ -->
+<div id="login-screen">
+  <div class="login-left">
+    <div class="login-logo">
+      <img src="logo.png" alt="Progres Plus">
+    </div>
+  </div>
+  <div class="login-right">
+    <div class="login-card">
+      <h2>Connexion</h2>
+      <p>Entrez vos identifiants universitaires</p>
+      <div class="form-group">
+        <label>Matricule Étudiant</label>
+        <input type="text" id="matricule" placeholder="ex: 2212345678901" value="2212345678901">
+      </div>
+      <div class="form-group">
+        <label>Mot de passe</label>
+        <input type="password" id="password" placeholder="••••••••" value="password">
+      </div>
+      <button class="btn-primary" onclick="login()">Se connecter →</button>
+      <p class="login-note">🔒 Connexion sécurisée – Université d'Alger</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ APP ═══════════════ -->
+<div id="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-icon"><img src="logo.png" alt=""></div>
+      <div class="sidebar-logo-text">Progres<span>+</span></div>
+    </div>
+    <div class="sidebar-user">
+      <div class="avatar">AB</div>
+      <div class="sidebar-user-info">
+        <h4>Amira Bensalem</h4>
+        <p>amira.bensalem@univ-alger.dz</p>
+        <span class="badge-year">L2 Informatique</span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-label">Principal</div>
+      <div id="nav-principal"></div>
+      <div class="nav-label">Personnel</div>
+      <div id="nav-personnel"></div>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="btn-logout" onclick="logout()">
+        <span>🚪</span> Déconnexion
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="topbar">
+      <div class="topbar-title">
+        <h1 id="page-title">Tableau de bord</h1>
+        <p id="page-sub">Bienvenue, Amira 👋</p>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <!-- ─── DASHBOARD ─── -->
+      <section class="page active" id="page-dashboard">
+        <div class="welcome-banner">
+          <span class="semester-badge">📚 Semestre 2 – 2023/2024</span>
+          <h2>Bonne journée, Amira ! 🌟</h2>
+          <p>Vous avez 3 cours aujourd'hui. Votre moyenne générale est en progression. Continuez comme ça !</p>
+        </div>
+        <div class="stats-grid" id="stats-grid"><!-- filled by JS --></div>
+        <div class="dash-grid">
+          <div class="card">
+            <div class="card-header">
+              <div><h3>📊 Dernières notes</h3><p>Résultats les plus récents</p></div>
+            </div>
+            <div class="card-body" id="recent-grades"><!-- filled by JS --></div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <div><h3>📅 Cours aujourd'hui</h3><p>Lundi 2 Mars 2026</p></div>
+            </div>
+            <div class="card-body">
+              <div id="today-schedule"><!-- filled by JS --></div>
+              <div style="margin-top:20px">
+                <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px">
+                  <span style="color:var(--text-2);font-weight:600">Progression semestre</span>
+                  <span style="font-weight:700">57%</span>
+                </div>
+                <div class="progress-bar-wrap">
+                  <div class="progress-bar" style="width:57%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── GRADES ─── -->
+      <section class="page" id="page-grades">
+        <div class="semester-tabs">
+          <button class="sem-tab active" onclick="switchSem(1,this)">Semestre 1</button>
+          <button class="sem-tab" onclick="switchSem(2,this)">Semestre 2</button>
+        </div>
+        <div class="grades-summary" id="grades-summary"></div>
+        <div class="grades-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Module</th><th>Coef.</th><th>Crédits</th>
+                <th>Note TD</th><th>Note Exam</th><th>Moyenne</th><th>Statut</th>
+              </tr>
+            </thead>
+            <tbody id="grades-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ─── TIMETABLE ─── -->
+      <section class="page" id="page-timetable">
+        <div class="timetable-filter">
+          <span class="filter-label">Section : A</span>
+          <span class="filter-label">Groupe : 4</span>
+        </div>
+        <div class="week-grid">
+          <div class="week-header" id="week-header"><!-- filled by JS --></div>
+          <div id="week-rows"><!-- filled by JS --></div>
+        </div>
+        <div class="timetable-legend" id="timetable-legend"><!-- filled by JS --></div>
+      </section>
+
+      <!-- ─── CALENDRIER ─── -->
+      <section class="page" id="page-calendrier">
+        <div class="info-card">
+          <div class="info-card-header"><span>📆</span><h3>Calendrier académique</h3></div>
+          <div class="info-card-body" id="calendar-rows"><!-- filled by JS --></div>
+        </div>
+      </section>
+
+      <!-- ─── PROFIL ─── -->
+      <section class="page" id="page-profil">
+        <div class="info-card">
+          <div class="info-card-header"><span>📋</span><h3>Informations académiques</h3></div>
+          <div class="info-card-body" id="profil-rows"><!-- filled by JS --></div>
+        </div>
+      </section>
+
+      <!-- ─── DOSSIER ─── -->
+      <section class="page" id="page-dossier">
+        <div class="dossier-grid">
+          <div class="id-card">
+            <div class="id-card-inner">
+              <div class="id-photo">AB</div>
+              <div class="id-info">
+                <h3>Amira Bensalem</h3>
+                <p>Étudiante en Licence 2 – Informatique</p>
+                <p>Université d'Alger 1 – Ben Aknoun</p>
+                <div class="id-num">MAT: 2212345678901</div>
+                <div class="id-badges" id="id-badges"><!-- filled by JS --></div>
+              </div>
+              <div class="id-qr">▐▌▌▌<br>▌▌▐▌<br>▐▐▌▌<br>QR ID</div>
+            </div>
+          </div>
+          <div class="info-card">
+            <div class="info-card-header"><span>💰</span><h3>Bourse & Aides</h3></div>
+            <div class="info-card-body" id="bourse-rows"><!-- filled by JS --></div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="script.js" defer></script>
+</body>
+</html>
